@@ -132,7 +132,7 @@ application</title>
             <div style="text-align: left; color: rgb(253, 253, 253);"><a
  style="font-weight: bold;" name="free_file_archiving_application"></a><big><big><big><span
  style="font-weight: bold;">PeaZip
-64 bit 11.4.0</span><br>
+64 bit 11.5.0</span><br>
             </big></big></big><img
  alt="archive manager for Windows 64 bit"
  title="64 bit file archiver utility" src="free-rar/extract-rar.png"
@@ -168,12 +168,12 @@ bit</span></small><small><span style="color: rgb(253, 253, 253);"><br>
             <div style="text-align: right;">
             <h3><big><big style="font-weight: bold;"><big><a
  style="color: rgb(253, 253, 253);" target="_blank"
- href="https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.WINDOWS.exe"><img
+ href="https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip-11.5.0.WINDOWS.exe"><img
  title="PeaZip for Windows 64 bit" alt="free zip files opener"
  src="free-rar/download-free-software.png"
  style="border: 0px solid ; width: 15px; height: 9px;"></a></big></big><a
  style="color: rgb(253, 253, 253); font-weight: bold;" target="_blank"
- href="https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.WIN64.exe">PeaZip
+ href="https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip-11.5.0.WIN64.exe">PeaZip
 64 bit</a><span style="font-weight: bold;"></span></big></h3>
             </div>
             <h4 style="text-align: right;"><small>WIN64 instatallable
@@ -181,7 +181,7 @@ package</small></h4>
             <div style="text-align: right;"><big>&nbsp;</big><br>
             </div>
             <div style="text-align: right;"><small
- style="color: rgb(255, 255, 255);">Check 11.4.0 packages <a
+ style="color: rgb(255, 255, 255);">Check 11.5.0 packages <a
  style="color: rgb(255, 255, 255);" href="changelog.html">hash values</a></small><br>
             </div>
             <br>
@@ -616,28 +616,76 @@ modification, and
 distribution.<br>
             <br>
             <br>
-            <h3><big><span style="font-weight: bold;">Download &amp;
-install PeaZip using WINGET</span></big><br>
+            <h3><big><span style="font-weight: bold;">Install and
+update PeaZip using package managers</span></big><br>
             </h3>
             <br>
-As alternative, PeaZip is also available through new Microsoft Windows'
-package manager <span style="font-weight: bold;">winget</span><br>
+As alternative, PeaZip can be installed and updated from mainstream
+package managers, including Microsoft Windows'
+own package manager <span style="font-weight: bold;">winget</span>.
+Command prompt (cmd or PowerShell) syntax for most common
+installation-related tasks is shown here to help automation.<br>
             <ul>
-              <li>PeaZip can be installed running "<span
- style="font-weight: bold;">winget install -e peazip</span>" command;
--e parameters searches for exact match excluding extra applications
-erroneously matching on plain "winget install peazip" command<br>
-              </li>
+              <li><a target="_blank"
+ href="https://community.chocolatey.org/packages/peazip">Chocolatey<img
+ alt="package managers" title="Chocolatey install PeaZip"
+ src="free-rar/extractor.png"
+ style="border: 0px solid ; width: 12px; height: 10px;"></a>&nbsp;<span
+ style="font-style: italic;"></span></li>
+              <ul>
+                <li><span style="font-style: italic;">INSTALL: choco
+install peazip</span></li>
+                <li style="font-style: italic;">UPDATE: choco upgrade
+peazip -y</li>
+                <li style="font-style: italic;">CHECK NEWEST VERSION:
+choco search peazip --exact</li>
+              </ul>
             </ul>
             <ul>
-              <li>"winget show
--e peazip" displays information for the last available version in
-winget
-package management system</li>
+              <li><a target="_blank" href="https://ninite.com/peazip/">Ninite<img
+ alt="GUI package manager" title="Ninite install PeaZip"
+ src="free-rar/extractor.png"
+ style="border: 0px solid ; width: 12px; height: 10px;"></a></li>
             </ul>
-With some versions of winget, PeaZip can be installed only
-running winget as administrator, due a known winget
-install bug applying to various software packages.<br>
+            <ul>
+              <li><a target="_blank"
+ href="https://scoop.sh/#/apps?q=peazip&amp;p=1">Scoop<img
+ alt="install peazip from package manager" title="Scoop install PeaZip"
+ src="free-rar/extractor.png"
+ style="border: 0px solid ; width: 12px; height: 10px;"></a>&nbsp;<span
+ style="font-style: italic;"></span></li>
+              <ul>
+                <li><span style="font-style: italic;">INSTALL: scoop
+bucket add extras; scoop install extras/peazip</span></li>
+                <li style="font-style: italic;">UPDATE: <span
+ style="font-style: italic;">scoop bucket add extras; </span>scoop
+update peazip</li>
+                <li style="font-style: italic;">CHECK NEWEST VERSION: <span
+ style="font-style: italic;">scoop bucket add extras; </span>scoop
+search peazip</li>
+              </ul>
+            </ul>
+            <ul>
+              <li><a target="_blank"
+ href="https://github.com/microsoft/winget-cli">Winget<img
+ alt="use winget to install and update peazip"
+ title="Winget install PeaZip" src="free-rar/extractor.png"
+ style="border: 0px solid ; width: 12px; height: 10px;"></a><a
+ target="_blank" href="https://github.com/microsoft/winget-cli"><br>
+                </a></li>
+              <ul style="font-style: italic;">
+                <li>INSTALL: winget install -e --id GiorgioTani.PeaZip</li>
+                <li>UPDATE: winget upgrade --id Giorgiotani.Peazip -e</li>
+                <li>CHECK NEWEST VERSION: winget show -e --id
+Giorgiotani.Peazip</li>
+              </ul>
+            </ul>
+Please note that those third party repositories needs to be manually
+updated by respective maintainers, so the newest version of PeaZip may
+be published days later than in the upstream PeaZip repository on
+GitHub.<br>
+This delay depends on respective package manager's internal policies,
+and on availability of maintainers.<br>
             <br>
             <br>
             <h4><big><span style="font-weight: bold;">Download PeaZip
@@ -646,7 +694,7 @@ MSIX app</span></big></h4>
             <br>
             <span style="font-weight: bold;">PeaZip is also available
 as </span><a style="font-weight: bold;" target="_blank"
- href="https://github.com/giorgiotani/PeaZip/releases/download/11.4.0/PeaZip_11.4.0.0_x64__m1xx1d1szsx2y.msix">MSIX
+ href="https://github.com/giorgiotani/PeaZip/releases/download/11.5.0/PeaZip_11.5.0.0_x64__m1xx1d1szsx2y.msix">MSIX
 app for Windows 10</a><span style="font-weight: bold;">, as alternative
 to the classic exe installer which works on all Windows versions.<br>
 To install PeaZip as MSIX

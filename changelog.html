@@ -249,20 +249,22 @@ release notes</a></big></big></big></h2>
             <br>
             <div style="text-align: left;"> </div>
             <div style="text-align: left;"> </div>
-PeaZip 11.4.0 continues the effort to strengthen security, with
-improved
-validation of input, extensive use of range check, removal of use of
-console for backend tasks.<br>
-Usability is also improved with enhanced auto-refresh for file browser,
-and ability to browse .lnk files destination dirs on Windows (Ctrl+P).<br>
-Backend are updated with Pea 1.34 and 7z/p7zip 26.04.<br>
+PeaZip 11.5.0 introduces option to customize the side bar, hiding each
+one of Bookmarks, Filesystem, and History groups, to help focusing
+on the preferred group(s) of items and to reduce the visual clutter.<br>
+Handling of passwords and of the advanced
+filters is improved, PeaUtils is now better integrated with the file
+browser and supports more functions.<br>
+On the security side, amongst many improvements, range checking is now
+fully enabled.<br>
+Backend binaries are updated with 7z/p7zip 26.06, 7z-ZS 26.05, Brotli
+1.2.1 and
+Pea 1.35.<br>
             <br>
 Sources are compiled with Lazarus 4.x, and are still compatible with
 Lazarus 3.x and 2.x.<br>
             <br>
-A total of 243 file extensions can now be opened as archives by PeaZip
-with addition of .ZIM files (Wikipedia and Project Gutenberg data
-dumps).<br>
+A total of 244 file extensions can now be opened as archives by PeaZip.<br>
             <br>
 Translations are
 available in over than 50 languages, any help is welcome to translate
@@ -281,8 +283,8 @@ Hash values of each package are now published in the SHA256.txt file in
 each release on GitHub.<br>
 You can check hash values of current release in <a
  style="font-weight: bold;" target="_blank"
- href="https://github.com/peazip/PeaZip/releases/download/11.4.0/SHA256.txt">SHA256.txt
-11.4.0</a>.<br>
+ href="https://github.com/peazip/PeaZip/releases/download/11.5.0/SHA256.txt">SHA256.txt
+11.5.0</a>.<br>
             </td>
           </tr>
         </tbody>
@@ -302,6 +304,106 @@ version)</span><br>
             </a></big></big></big></h2>
             <div style="text-align: right;">2026 04 06 ..
 CURRENT </div>
+            <br>
+2026 12 05<br>
+            <div style="margin-left: 40px;">11.5.0<br>
+            <div style="margin-left: 40px;">BACKEND<br>
+            <div style="margin-left: 40px;">7z/p7zip 26.06<br>
+McMilk 7-Zip ZS 26.05-v1.5.7-R1 codecs and 7zalt for Linux systems<br>
+            <div style="margin-left: 40px;">improved interoperability
+with McMilk 7-Zip ZS, added support for
+additional encryption and key derivation options<br>
+            <div style="margin-left: 40px;">extra compression and
+encryption algorithms are available in
+Advanced archive creation tabs, the dropdown menus hint shows which
+options are available to vanilla 7z / p7zip<br>
+            </div>
+            </div>
+Brotli 1.2.1<br>
+Pea 1.35<br>
+            </div>
+            <br>
+CODE<br>
+            <div style="margin-left: 40px;">(Linux) Fixed handling of
+Samba shares file names<br>
+Added option to checking metacharacters use in commands even if not
+strictly necessary (default off), from Options &gt; Settings &gt;
+General tab, "Privacy and Security" group<br>
+            <div style="margin-left: 40px;">&nbsp;this option can add a
+safety layer against unknow system bugs
+unexpectedly mishandling metacharacters, and can increase
+cross-platform interoperability preventing use of problematic
+characters, but will err on the safe likely preventing legitimate
+commands in some instances<br>
+            </div>
+Added "Open with helpers" .bat scripts which can be used as aliases for
+most common PeaZip actions and be added to Windows' "Open with" menu;
+the scripts are available in (peazip)res\share\batch\Windows and works
+being copied to PeaZip's executable path<br>
+Added safeguard routine to detect possible traversal path evasion on
+extraction with "Extract then move to destination" option enabled<br>
+            <div style="margin-left: 40px;">currently testing is
+limited to junctions on Windows systems<br>
+this allows to override and uniform backend-specific behaviors<br>
+on detection the user can accept to move the data anyway, or to
+abort the operation<br>
+            <div style="margin-left: 40px;">in this case extracted data
+will be saved to a new folder in the
+output path, as with "Extract to new folder" option but with a random
+string attached to name for further security<br>
+            </div>
+            </div>
+            <span style="font-weight: bold;">Range checking fully
+enabled</span> in application's units<br>
+            </div>
+            <br>
+FILE MANAGER<br>
+            <div style="margin-left: 40px;">(Windows) Added quick links
+to INetCache\Ie and CrossDevice directories
+in Filesystem subtree of navigation treeview, to quickly access to the
+cache of mounted Android devices<br>
+Added archive name (for clarity) to the message asking to sync changes
+to archive, if files in archive have been edited<br>
+Added <span style="font-weight: bold;">option to selectively show/hide
+navigation side bar groups</span>
+(Bookmarks, Filesystem, History) to focus on fewer user-selected items<br>
+It is now possible to <span style="font-weight: bold;">remove single
+entries from History</span>, from status
+bar History view's context menu, to improve usability of History group<br>
+Improved <span style="font-weight: bold;">PeaUtils file utilities</span>
+suite<br>
+            <div style="margin-left: 40px;">the app is now integrated
+with the file manager (Crtl+Shift+F12
+shortcut key), automatically adds selected items to the input list<br>
+the app now supports more file tools actions: check MoTW, save
+checksum/hash to file, search SHA256 online for known matches (Google,
+Iotti, VirusTotal...)<br>
+            </div>
+Toggling "Use advanced filters" and "Apply advanced filters to archive
+browser" now automatically refresh browser content<br>
+            </div>
+            <br>
+EXTRACTION and ARCHIVING<br>
+            <div style="margin-left: 40px;">Added compression preset "<span
+ style="font-weight: bold;">Protect with password, PEA</span>" using
+default
+.pea format encryption: cascaded AES+Twofish+Serpent in 256 bit EAX
+mode with scrypt key derivation<br>
+Keyfile filed is now auto-hidden when creating sfx archives<br>
+When a wrong password is provided to open an encrypted item inside an
+archive, the wrong password is reset and the password prompt is
+re-issued at following attempts to open encrypted items in the archive
+until a correct password is provided<br>
+            </div>
+            <br>
+INSTALLERS<br>
+            <div style="margin-left: 40px;"><span
+ style="font-weight: bold;">Improved macOS service menus</span>, added
+entries for add to 7Z, ZIP, and
+Zpaq <br>
+            </div>
+            </div>
+            </div>
             <br>
 2026 10 17<br>
             <div style="margin-left: 40px;">11.4.0<br>
