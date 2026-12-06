@@ -429,7 +429,13 @@ format is now supported through <a target="_blank"
  alt="zpaq maximum compression" title="Zpaqfranz"
  src="free-rar/extractor.png"
  style="border: 0px solid ; width: 12px; height: 10px;"></a>
-implementation.<br>
+implementation.</li>
+                        </ul>
+                        <ul>
+                          <li><a style="font-weight: bold;"
+ href="zip-file-format.html">ZIP file format</a> (Phil Katz, 1989) due
+its mainstream use it is presented here as benchmark for maximum
+compression efficiency<br>
                           </li>
                         </ul>
                         <span style="font-weight: bold;"> </span>
@@ -607,6 +613,19 @@ ultra BZip2<br>
                   </td>
                 </tr>
                 <tr>
+                  <td style="vertical-align: top; text-align: right;">PeaZip,
+ZIP
+ultra</td>
+                  <td style="vertical-align: top; text-align: center;">96.8<br>
+                  </td>
+                  <td style="vertical-align: top; text-align: center;">31.95%<br>
+                  </td>
+                  <td style="vertical-align: top; text-align: center;">89.0<br>
+                  </td>
+                  <td style="vertical-align: top; text-align: center;">2.0<br>
+                  </td>
+                </tr>
+                <tr>
                   <td
  style="vertical-align: top; width: 20%; text-align: right;">PeaZip,
 ZPAQ ultra</td>
@@ -647,8 +666,14 @@ algorithms reaches very high compression ratios (quite close, 24,79%
 Brotli, 24,85% Zstd), better than BZip2 and RAR, when set at ultra
 compression level (best possible compresssion settings).<br>
             <br>
+ZIP, even at best compression level, provides the worst compression
+ratio (31,95%) proving the format is not suitable for tasks requiring
+high compression, and over-optimization of its compression settings
+should be avoided due to diminishing returns at highest levels.<br>
+            <br>
 RAR best (WinRar) provides a worse compression
-ratio than other tested algorithms, with the exception of BZip2.<br>
+ratio than other modern tested algorithms, with the exception of BZip2
+and ZIP.<br>
             <br>
             <h3 style="text-align: center;"><img
  alt="best file compressor" title="best compressor: 7Z, ZPAQ vs RAR"
@@ -666,6 +691,8 @@ In the 7Z ultra group, Bzip2 provides the fastest compression, and
 Brotli and Zstd, set at ultra compression level, takes more time to
 complete the test than standard LZMA2 algorithm at same compression
 level, with Zstd being the slowest alternative.<br>
+            <br>
+ZIP ultra provides fast compression speed, comparable with BZip2.<br>
             <br>
 ZPAQ ultra was the slowest compresor in this benchmark.<br>
             <br>
@@ -685,6 +712,10 @@ in this benchmark (Brotli being the fastest).<br>
 RAR best is the third fastest extractor, with 7Z ultra with LZMA2
 being around 2x slower in decompression than RAR, and 7z ultra with
 BZip2 being almost 4x slower than RAR.<br>
+            <br>
+ZIP ultra is almost as fast as RAR for extraction, and is significantly
+faster than BZip2 (which is similarly fast in the compression
+benchmark).<br>
             <br>
 The slowest format in terms of extraction speed is ZPAQ, with
 extraction time being in the same range of compression time.<br>
@@ -734,6 +765,11 @@ benchmark)<br>
 alternatives to Zpaq, providing significantly slower (but better)
 compression than
 RAR best, and preserving resonable (or even faster) extraction times.<br>
+            <br>
+ZIP ultra proves not suitable to reach a maximum compression ratio
+comparable with most modern algorithms, but even at ultra settings it
+is consistently amongst the fastest algorithms both for compression and
+extraction.<br>
             <br>
             <br>
             <h3 style="font-weight: bold;"><big>What is the most
